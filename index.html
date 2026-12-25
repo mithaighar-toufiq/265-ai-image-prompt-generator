@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>265 AI Image Prompt Generator - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20 V10 a2 2 0 0 1 2-2 h10 M44 8 h10 a2 2 0 0 1 2 2 v10 M56 44 v10 a2 2 0 0 1-2 2 H44 M20 56 H10 a2 2 0 0 1-2-2 V44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>
+    <div>
+      <p class="kicker">Project 265 / Level: AI</p>
+      <h1>AI Image Prompt Generator</h1>
+      <p class="sub">A structured prompt builder. It composes a detailed text prompt you can paste into an image tool. It does not generate images and uses no cloud LLM.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="preset-h">
+    <h2 id="preset-h">Start from a preset</h2>
+    <div id="presets" class="presets"></div>
+    <div class="actions">
+      <button type="button" id="randomBtn" class="primary">Randomize all fields</button>
+      <button type="button" id="clearBtn">Clear all fields</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="build-h">
+      <h2 id="build-h">Build the prompt</h2>
+      <label>Subject (required)
+        <input id="fSubject" type="text" maxlength="160" placeholder="Example: an old lighthouse keeper holding a lantern">
+      </label>
+      <label>Extra details
+        <input id="fDetails" type="text" maxlength="200" placeholder="Example: weathered face, woollen coat, sea spray">
+      </label>
+      <div class="row">
+        <label class="grow">Style
+          <select id="fStyle"></select>
+        </label>
+        <label class="grow">Medium
+          <select id="fMedium"></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="grow">Lighting
+          <select id="fLighting"></select>
+        </label>
+        <label class="grow">Mood
+          <select id="fMood"></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="grow">Camera / shot
+          <select id="fCamera"></select>
+        </label>
+        <label class="grow">Lens / focal length
+          <select id="fLens"></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="grow">Composition
+          <select id="fComposition"></select>
+        </label>
+        <label class="grow">Colour palette
+          <select id="fPalette"></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="grow">Setting / background
+          <select id="fSetting"></select>
+        </label>
+        <label class="grow">Aspect ratio
+          <select id="fAspect"></select>
+        </label>
+      </div>
+      <label>Quality tags (comma separated)
+        <input id="fQuality" type="text" maxlength="160" placeholder="highly detailed, sharp focus, 8k">
+      </label>
+      <label>Negative prompt (things to avoid)
+        <input id="fNegative" type="text" maxlength="240" placeholder="blurry, deformed hands, watermark, text">
+      </label>
+      <label>Output format
+        <select id="fFormat">
+          <option value="plain">Plain comma prompt (most tools)</option>
+          <option value="midjourney">Midjourney style parameters</option>
+          <option value="sd">Stable Diffusion (separate negative line)</option>
+          <option value="sentence">Full sentence (DALL-E / chat tools)</option>
+        </select>
+      </label>
+      <p id="formError" class="error" role="alert"></p>
+    </section>
+
+    <section class="panel output" aria-labelledby="out-h">
+      <h2 id="out-h">Composed prompt</h2>
+      <p class="muted">Updates live as you change fields. Character count and a completeness score are shown below. The score only counts how many fields you filled; it does not predict image quality.</p>
+      <textarea id="output" rows="9" readonly aria-label="Composed prompt"></textarea>
+      <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+      <p id="metaLine" class="muted" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" id="copyBtn" class="primary">Copy prompt</button>
+        <button type="button" id="saveBtn">Save to history</button>
+        <button type="button" id="downloadBtn">Download as text</button>
+      </div>
+      <p id="copyMsg" class="muted" aria-live="polite"></p>
+      <h3>Parts used</h3>
+      <ul id="partsList" class="parts"></ul>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="hist-h">
+    <h2 id="hist-h">Saved history</h2>
+    <p class="muted">Saved prompts live in this browser only (localStorage, newest first, maximum 50). Sample presets are labelled Preset.</p>
+    <div id="history" class="history"></div>
+    <p id="histEmpty" class="empty">Nothing saved yet. Compose a prompt and press Save to history.</p>
+    <div class="actions"><button type="button" id="clearHist" class="danger">Clear history</button></div>
+  </section>
+</main>
+
+<footer>
+  <p>Prompt builder only: no images are generated here, and no text is sent to any AI service.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
